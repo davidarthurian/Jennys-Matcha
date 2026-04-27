@@ -236,12 +236,12 @@ function BrandStrip() {
       className="py-4 overflow-hidden"
       style={{ background: "var(--matcha)" }}
     >
-      <div className="flex gap-12 animate-marquee whitespace-nowrap">
-        {[...items, ...items, ...items].map((item, i) => (
+      <div className="flex gap-16 animate-marquee whitespace-nowrap py-2">
+        {[...items, ...items, ...items, ...items].map((item, i) => (
           <span
             key={i}
-            className="text-xs tracking-[0.3em] uppercase flex items-center gap-4"
-            style={{ color: "oklch(0.92 0.005 85 / 0.8)", fontFamily: "var(--font-body)", fontWeight: 300 }}
+            className="text-xs tracking-[0.3em] uppercase flex items-center gap-3 flex-shrink-0"
+            style={{ color: "oklch(0.92 0.005 85 / 0.8)", fontFamily: "var(--font-body)", fontWeight: 300, minWidth: "fit-content" }}
           >
             <Leaf size={10} style={{ color: "var(--gold-light)" }} />
             {item}
@@ -309,7 +309,7 @@ function About() {
               className="text-base leading-relaxed mb-6"
               style={{ color: "var(--charcoal)", fontFamily: "var(--font-body)", fontWeight: 300 }}
             >
-              Jenny's Matcha was born from a deep reverence for the Japanese tea ceremony and a passion for creating unforgettable moments. Founded by Jenny Chen, a certified matcha sommelier trained in Uji, Japan, we bring the meditative art of matcha preparation to life's most meaningful celebrations.
+              Jenny's Matcha was born from a deep reverence for the Japanese tea ceremony and a passion for creating unforgettable moments. Founded by Jenny Jang, a certified matcha sommelier trained in Uji, Japan, we bring the meditative art of matcha preparation to life's most meaningful celebrations.
             </p>
             <p
               className="text-base leading-relaxed mb-10"
@@ -495,7 +495,7 @@ function EventsBanner() {
             className="text-sm tracking-widest uppercase"
             style={{ color: "var(--gold-light)", fontFamily: "var(--font-body)", fontWeight: 300 }}
           >
-            — Jenny Chen, Founder & Matcha Sommelier
+            — Jenny Jang, Founder & Matcha Sommelier
           </p>
         </div>
       </div>
@@ -832,34 +832,50 @@ function Contact() {
 
             <div className="space-y-6">
               {[
-                { icon: <Mail size={16} />, label: "Email", value: "hello@jennysmatcha.com.au" },
-                { icon: <Phone size={16} />, label: "Phone", value: "+61 400 000 000" },
-                { icon: <MapPin size={16} />, label: "Location", value: "Sydney, NSW — Available Nationwide" },
-                { icon: <Instagram size={16} />, label: "Instagram", value: "@jennysmatcha" },
-              ].map((c) => (
-                <div key={c.label} className="flex items-center gap-4">
-                  <div
-                    className="w-10 h-10 flex items-center justify-center flex-shrink-0"
-                    style={{ border: "1px solid var(--border)", color: "var(--gold-dark)" }}
-                  >
-                    {c.icon}
-                  </div>
-                  <div>
-                    <p
-                      className="text-xs tracking-widest uppercase"
-                      style={{ color: "var(--muted-foreground)", fontFamily: "var(--font-body)" }}
+                { icon: <Mail size={16} />, label: "Email", value: "janggjenny@gmail.com" },
+                { icon: <Phone size={16} />, label: "Phone", value: "+1 (213) 247-6034" },
+                { icon: <MapPin size={16} />, label: "Location", value: "Los Angeles, CA" },
+                { icon: <Instagram size={16} />, label: "Instagram", value: "@jiyoonjangg" },
+              ].map((c) => {
+                const isInstagram = c.label === "Instagram";
+                const href = isInstagram ? "https://www.instagram.com/jiyoonjangg/" : undefined;
+                return (
+                  <div key={c.label} className="flex items-center gap-4">
+                    <div
+                      className="w-10 h-10 flex items-center justify-center flex-shrink-0"
+                      style={{ border: "1px solid var(--border)", color: "var(--gold-dark)" }}
                     >
-                      {c.label}
-                    </p>
-                    <p
-                      className="text-sm mt-0.5"
-                      style={{ color: "var(--charcoal)", fontFamily: "var(--font-body)", fontWeight: 300 }}
-                    >
-                      {c.value}
-                    </p>
+                      {c.icon}
+                    </div>
+                    <div>
+                      <p
+                        className="text-xs tracking-widest uppercase"
+                        style={{ color: "var(--muted-foreground)", fontFamily: "var(--font-body)" }}
+                      >
+                        {c.label}
+                      </p>
+                      {isInstagram ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm mt-0.5 hover:opacity-70 transition-opacity"
+                          style={{ color: "var(--charcoal)", fontFamily: "var(--font-body)", fontWeight: 300 }}
+                        >
+                          {c.value}
+                        </a>
+                      ) : (
+                        <p
+                          className="text-sm mt-0.5"
+                          style={{ color: "var(--charcoal)", fontFamily: "var(--font-body)", fontWeight: 300 }}
+                        >
+                          {c.value}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -1091,10 +1107,10 @@ function Footer() {
             </p>
             <div className="space-y-3">
               {[
-                "hello@jennysmatcha.com.au",
-                "+61 400 000 000",
-                "Sydney, NSW",
-                "@jennysmatcha",
+                "janggjenny@gmail.com",
+                "+1 (213) 247-6034",
+                "Los Angeles, CA",
+                "@jiyoonjangg",
               ].map((c) => (
                 <p
                   key={c}
