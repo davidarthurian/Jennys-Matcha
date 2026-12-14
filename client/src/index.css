@@ -278,3 +278,25 @@ html {
   .animate-marquee, .animate-fade-in, .animate-bounce { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+:root {
+  --forest: var(--matcha);
+  --selected: #edf1e6;
+}
+:root.dark {
+  color-scheme: dark;
+  --ivory: #101b16;
+  --ivory-deep: #192921;
+  --background: var(--ivory);
+  --foreground: #f2efe4;
+  --charcoal: #efece0;
+  --matcha: #c3e2b0;
+  --matcha-mid: #a3cb90;
+  --gold-dark: #e0be80;
+  --border: #536758;
+  --forest: #20432f;
+  --selected: #294431;
+}
+.dark .quote-action, .dark .nav-quote:hover { color: #101b16 !important; }
+.dark .hero img { filter: brightness(.72); }
+.dark select option { background-color: var(--ivory); }

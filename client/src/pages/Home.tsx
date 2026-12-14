@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 /*
  * Jenny's Matcha — Home Page
  * Design: Japonisme meets Parisian Couture
@@ -70,7 +71,7 @@ function Nav() {
         </a>
 
         {/* Desktop links */}
-        <div className="hidden lg:flex items-center gap-8">
+        <div className="hidden lg:flex items-center gap-5 xl:gap-8">
           {links.map((l) => (
             <a
               key={l.label}
@@ -99,7 +100,8 @@ function Nav() {
           </a>
         </div>
 
-        {/* Mobile toggle */}
+        <div className="flex items-center gap-1">
+        <ThemeToggle />
         <button
           className="lg:hidden p-2"
           aria-expanded={open}
@@ -109,6 +111,7 @@ function Nav() {
         >
           {open ? <X size={22} /> : <MenuIcon size={22} />}
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -192,7 +195,7 @@ function Hero() {
               className="px-8 py-4 text-xs tracking-widest uppercase text-center transition-all duration-300 hover:opacity-90"
               style={{
                 background: "var(--gold)",
-                color: "var(--charcoal)",
+                color: "#162017",
                 fontFamily: "var(--font-body)",
                 fontWeight: 500,
               }}
@@ -236,7 +239,7 @@ function BrandStrip() {
   return (
     <div
       className="py-4 overflow-hidden"
-      style={{ background: "var(--matcha)" }}
+      style={{ background: "var(--forest)" }}
     >
       <div aria-hidden="true" className="flex w-max gap-16 pr-16 animate-marquee whitespace-nowrap py-2">
         {[...items, ...items, ...items, ...items].map((item, i) => (
@@ -641,7 +644,7 @@ function Footer() {
   return (
     <footer
       className="py-16"
-      style={{ background: "var(--matcha)", color: "var(--ivory)" }}
+      style={{ background: "var(--forest)", color: "#faf9f2" }}
     >
       <div className="container">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">

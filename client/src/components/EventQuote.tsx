@@ -99,11 +99,14 @@ export function Contact({ service, choose }: Props) {
   const summary = useRef<HTMLDivElement>(null);
   const busy = status === "sending";
   // Netlify adds this field when it registers the static form in index.html.
-  const enabled = Boolean(
-    document.querySelector(
-      'form[hidden][name="event-quote"] input[name="form-name"]'
-    )
-  );
+  const endpoint = import.meta.env.VITE_QUOTE_ENDPOINT?.trim() || "";
+  const enabled =
+    Boolean(endpoint) ||
+    Boolean(
+      document.querySelector(
+        'form[hidden][name="event-quote"] input[name="form-name"]'
+      )
+    );
   const details = Object.entries(fields).flatMap(([key, label]) => {
     const value = review?.get(key);
     return value ? [label + " — " + value] : [];
@@ -159,13 +162,87 @@ export function Contact({ service, choose }: Props) {
     if (!enabled || !review || busy || review.get("bot-field")) return;
     setStatus("sending");
     try {
-      const result = await fetch("/", {
+      const payload = new URLSearchParams(review);
+      if (endpoint) {
+        payload.set("extraIds", selection.extras.join(","));
+        payload.set("hours", String(selection.hours));
+      }
+      // Group related fields for the original form service during migration.
+      if (!endpoint) {
+        const value = (key: string) => review.get(key) || "";
+        payload.set(
+          "subject",
+          [
+            value("event"),
+            value("date"),
+            money(estimate.total) + " sample",
+            value("reference"),
+          ].join(" · ")
+        );
+        payload.set(
+          "event",
+          [
+            value("event"),
+            value("date"),
+            value("time") && value("time") + " PT",
+            value("venue"),
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        );
+        payload.set(
+          "service",
+          [
+            selection.tier,
+            selection.guests + " guests",
+            value("duration"),
+            value("extras"),
+          ].join(" · ")
+        );
+        payload.set(
+          "sample-estimate",
+          [
+            money(estimate.total) + " total",
+            money(estimate.deposit) + " deposit",
+            money(estimate.balance) + " after service",
+          ].join(" · ")
+        );
+        payload.set(
+          "client",
+          [value("name"), value("phone"), value("followup")]
+            .filter(Boolean)
+            .join(" · ")
+        );
+        for (const key of [
+          "date",
+          "time",
+          "venue",
+          "duration",
+          "guests",
+          "package",
+          "extras",
+          "total",
+          "deposit",
+          "balance",
+          "pricing",
+          "name",
+          "phone",
+          "followup",
+        ])
+          payload.delete(key);
+      }
+      const result = await fetch(endpoint || "/", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: review.toString(),
-        signal: AbortSignal.timeout(15000),
+        body: payload.toString(),
+        signal: AbortSignal.timeout(30000),
       });
-      if (!result.ok) throw new Error("Request failed");
+      if (
+        !result.ok ||
+        (endpoint &&
+          (await result.json()).reference !== review.get("reference"))
+      )
+        throw new Error("Request failed");
       setStatus("sent");
     } catch {
       setStatus("error");
@@ -179,6 +256,10 @@ export function Contact({ service, choose }: Props) {
           <h2 className="font-display italic text-5xl md:text-6xl mb-10">
             Build your quote
           </h2>
+          <p className="mb-8 -mt-5">
+            See sample pricing as you plan. Jenny will confirm your final quote
+            before you book.
+          </p>
           <Builder value={selection} change={setSelection} />
         </div>
       )}
@@ -292,7 +373,7 @@ export function Contact({ service, choose }: Props) {
             </div>
             <p className="text-sm my-6">
               Your selection · {selection.tier} · {selection.guests} guests ·{" "}
-              {selection.hours} hr
+              {selection.hours} hr · Sample estimate {money(estimate.total)}
             </p>
             <label>
               Other details

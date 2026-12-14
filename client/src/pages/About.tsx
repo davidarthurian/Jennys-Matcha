@@ -1,3 +1,4 @@
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { ContactLinks } from "@/components/EventQuote";
 import { useEffect } from "react";
 
@@ -11,9 +12,10 @@ export default function About() {
         <a href="/" className="font-display italic text-2xl">
           Jenny’s Matcha
         </a>
-        <a href="/#menu" className="text-xs tracking-widest uppercase">
+        <a href="/#menu" className="hidden sm:block text-xs tracking-widest uppercase">
           Our menu →
         </a>
+        <ThemeToggle />
       </header>
       <article className="container grid items-center gap-10 md:grid-cols-2 lg:gap-24 py-12 md:py-20">
         <img

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: jennys-matcha
+    runtime: static
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    staticPublishPath: ./dist/public
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VITE_QUOTE_ENDPOINT
+        sync: false
+    routes:
+      - type: rewrite
+        source: /about
+        destination: /index.html

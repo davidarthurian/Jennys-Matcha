@@ -16,6 +16,10 @@
     <!-- Netlify detects this static counterpart of the React form at deploy time. -->
     <form hidden name="event-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field">
       <input name="bot-field" />
+      <input type="hidden" name="subject" data-remove-prefix value="New event request" />
+      <input name="client" />
+      <input name="service" />
+      <input name="sample-estimate" />
       <input name="name" />
       <input type="email" name="email" />
       <input name="phone" />

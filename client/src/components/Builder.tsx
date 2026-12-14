@@ -10,10 +10,7 @@ import {
 import { Leaf } from "lucide-react";
 
 export const approved = false;
-export const showRates =
-  approved ||
-  import.meta.env.DEV ||
-  new URLSearchParams(location.search).get("preview") === "pricing";
+export const showRates = true;
 
 export function Builder({
   value: v,
@@ -46,7 +43,7 @@ export function Builder({
                     step="1"
                     key={v[key]}
                     defaultValue={v[key]}
-                    className="border bg-white py-2 w-20 text-center"
+                    className="border bg-[var(--ivory-deep)] py-2 w-20 text-center"
                     onKeyDown={e => {
                       if (e.key === "Enter") e.currentTarget.blur();
                     }}
@@ -85,7 +82,7 @@ export function Builder({
             {tiers.map(t => (
               <label
                 key={t.name}
-                className="border p-4 cursor-pointer has-checked:border-[var(--matcha)] has-checked:bg-[#edf1e6]"
+                className="border p-4 cursor-pointer has-checked:border-[var(--matcha)] has-checked:bg-[var(--selected)]"
               >
                 <span className="flex items-center justify-between">
                   <span className="text-2xl font-display italic">{t.name}</span>
@@ -142,7 +139,7 @@ export function Builder({
           ))}
         </fieldset>
       </div>
-      <aside className="bg-[var(--matcha)] text-white p-6 sm:p-9 lg:sticky lg:top-28 space-y-5">
+      <aside className="bg-[var(--forest)] text-white p-6 sm:p-9 lg:sticky lg:top-28 space-y-5">
         <div className="flex items-center justify-between text-[var(--gold-light)]">
           <span className="text-xs tracking-[.22em] uppercase">
             {showRates
@@ -201,7 +198,7 @@ export function Builder({
         )}
         <a
           href="#details"
-          className="block text-center py-4 text-sm font-medium bg-[var(--gold-light)] text-[var(--charcoal)]"
+          className="block text-center py-4 text-sm font-medium bg-[var(--gold-light)] text-[#162017]"
         >
           Continue to event details →
         </a>
