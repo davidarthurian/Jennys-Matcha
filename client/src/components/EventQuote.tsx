@@ -1,8 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Instagram, Leaf, Mail, MapPin, Phone } from "lucide-react";
 
-const inbox = "janggjenny@gmail.com";
-const calendar = import.meta.env.VITE_CALENDLY_URL?.trim() ?? "";
+// Public contact address. The recipient of server-side notifications is set separately in Netlify.
+const publicEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim() ?? "";
+const inbox = /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(publicEmail)
+  ? publicEmail
+  : "janggjenny@gmail.com";
+// Calendly share links can include tracking parameters. Keep just the public event path.
+const calendar = (import.meta.env.VITE_CALENDLY_URL ?? "")
+  .trim()
+  .split(/[?#]/)[0];
 const callLink = /^https:\/\/calendly\.com\/[\w-]+\/[\w-]+\/?$/.test(calendar)
   ? calendar
   : null;
@@ -114,7 +121,8 @@ export function Contact({ service, choose }: Props) {
     const data = new FormData(e.currentTarget);
     const body = new URLSearchParams();
     data.forEach((value, key) => body.set(key, String(value).trim()));
-    body.set("extras", data.getAll("extras").join(", "));
+    body.set("extras", data.getAll("extras").join(", ") || "None selected");
+    if (!body.get("package")) body.set("package", "Help me choose");
     setReview(body);
   }
 
