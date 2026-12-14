@@ -1,3 +1,5 @@
+import { lazy, Suspense } from "react";
+const Admin = lazy(() => import("./pages/Admin"));
 import About from "./pages/About";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -7,10 +9,14 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 
-
 function Router() {
   return (
     <Switch>
+      <Route path="/admin">
+        <Suspense fallback={<p>Loading…</p>}>
+          <Admin />
+        </Suspense>
+      </Route>
       <Route path="/about" component={About} />
       <Route path={"/"} component={Home} />
       <Route path={"/404"} component={NotFound} />
@@ -28,10 +34,7 @@ function Router() {
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        switchable
-      >
+      <ThemeProvider defaultTheme="light" switchable>
         <TooltipProvider>
           <Toaster />
           <Router />

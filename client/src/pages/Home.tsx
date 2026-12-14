@@ -455,7 +455,7 @@ function EventsBanner() {
             How booking works
           </h2>
           <p className="text-base leading-relaxed text-white max-w-xl mx-auto">
-            Build your quote and share your preferred date and venue. You can schedule a call with Jenny on Calendly. Once you agree on the details, Jenny will send a Stripe invoice for a nonrefundable deposit that counts toward your total. The balance is invoiced after service.
+            Build your quote and share your preferred date and venue. You can schedule a call with Jenny on Calendly. Once you agree on the details, Jenny will send a Stripe invoice for a nonrefundable deposit that counts toward your total. The balance is due within 24 hours of service completion.
           </p>
         </div>
       </div>

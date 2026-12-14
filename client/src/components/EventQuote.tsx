@@ -414,7 +414,7 @@ export function Contact({ service, choose }: Props) {
                     pending. You can book a 30-minute call to discuss the venue
                     and timing. Jenny will confirm the details before emailing a
                     Stripe deposit invoice. The remaining balance is invoiced
-                    after service.
+                    within 24 hours of service completion.
                   </p>
                   {callLink && (
                     <a

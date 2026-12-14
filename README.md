@@ -8,7 +8,7 @@ Use Node 22 and pnpm 10.4.1. Run `pnpm install --frozen-lockfile`, `pnpm check`,
 
 ## Render and Google Apps Script
 
-Bundle the private mail handler with `pnpm exec esbuild scripts/notification.ts --bundle --format=iife --global-name=Quotes --target=es2019 --outfile=dist/Code.js`, then append scripts/mail.gs to dist/Code.js. Deploy the combined file as a standalone Google Apps Script web app running as Jenny, with access for anyone. Set RECIPIENTS in Script Properties to the comma-separated team addresses. Redeploy with a new version when pricing changes. Use the public /exec URL for VITE_QUOTE_ENDPOINT in Render. Never put recipients or credentials in VITE variables. Test delivery from the Render URL before moving DNS.
+See [Event studio](ADMIN.md) for dashboard login, booking operations, Stripe safeguards, testing and deployment. The public site receives its endpoint from Render. The private script handles both public inquiries and authenticated booking management.
 
 ## Original Netlify deployment
 

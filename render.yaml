@@ -13,3 +13,6 @@ services:
       - type: rewrite
         source: /about
         destination: /index.html
+      - type: rewrite
+        source: /admin
+        destination: /index.html
