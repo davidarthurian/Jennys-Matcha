@@ -209,3 +209,72 @@ html {
 .animate-fade-in {
   animation: fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+.nav-light {
+  background: linear-gradient(to bottom, #101908b8, transparent);
+}
+.nav-light a, .nav-light span, .nav-light button {
+  color: white !important;
+  border-color: currentColor !important;
+}
+.nav-quote:hover {
+  background: var(--matcha);
+  color: white !important;
+}
+.hero img { object-position: 70% center; }
+@media (max-width: 767px) {
+  .hero img { object-position: 67% center; }
+  .hero img + div { background: linear-gradient(to top, #091407db, #091407a6 65%, #0a17091a) !important; }
+}
+.quote label:not(.extra), .quote legend {
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  color: var(--matcha);
+  text-transform: uppercase;
+  min-width: 0;
+}
+.quote :is(input:not([type=checkbox],[type=hidden]), select, textarea):not([hidden]) {
+  color: var(--charcoal);
+  border-bottom: 1px solid #babcb1;
+  font-size: 1rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin-top: 4px;
+  padding: 9px 2px;
+  background: transparent;
+}
+.extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  accent-color: var(--matcha);
+}
+.extra:has(:checked) { border-color: var(--matcha); background: #e9eddf; }
+.quote-action {
+  display: block;
+  text-align: center;
+  width: 100%;
+  background: var(--matcha);
+  color: white;
+  padding: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.quote-action:hover { background: var(--matcha-mid); }
+.quote-action:disabled { opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee, .animate-fade-in, .animate-bounce { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}

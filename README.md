@@ -1,1 +1,21 @@
-Hello, these files contain TypeScript files to create my girlfriend's website for her personal business!
+# Jenny’s Matcha
+
+Mobile matcha bar in Los Angeles. The site takes requests for individual quotes. A request never reserves time or charges a card.
+
+## Run locally
+
+Use Node 22 and pnpm 10.4.1. Run `pnpm install --frozen-lockfile`, `pnpm check`, then `pnpm build` and `pnpm start`. The production files are in `dist/public`. For development use `pnpm dev`.
+
+## Launch and verify
+
+1. Import the repository in Netlify. The build settings are in netlify.toml. Enable [form detection](https://docs.netlify.com/manage/forms/setup/) and redeploy. Check that **event-quote** appears in Forms. Keep the hidden form in client/index.html in sync with EventQuote.tsx.
+2. Under Project configuration → Notifications → Emails and webhooks → Form submission notifications, add a notification for **event-quote** to Jenny’s inbox. Confirm the recipient if prompted. The email field sets Reply-To. See [Netlify notifications](https://docs.netlify.com/manage/forms/notifications/).
+3. Check a test submission in Forms and the destination inbox before sharing the site. Confirm that Reply addresses the test customer. Without form detection, the review screen offers an email draft that the customer must send manually.
+4. Optionally set VITE_CALENDLY_URL to Jenny’s public https://calendly.com/username/event link and rebuild. The link appears only after a successful submission. Set Jenny’s available call times in Calendly.
+5. Review the images with Jenny. They are AI-generated examples. The site does not rely on Manus storage.
+
+## After a request
+
+Check the date, time, service duration, venue, guests, package, and add-ons. Reply with availability and a written quote. Once the client agrees, Jenny can use [Stripe Invoicing](https://docs.stripe.com/invoicing/dashboard) to create a customer invoice with the agreed event date, items, amount, and due date. Select **Email invoice with link**, review, and send. Verify payment in Stripe. Test this in a sandbox before live use. Keep payment details and private keys out of this project.
+
+To switch mailboxes, configure the domain’s email service first. Then change the inbox constant in EventQuote.tsx and the notification destination in Netlify. Test incoming and outgoing mail.

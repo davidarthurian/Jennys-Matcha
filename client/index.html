@@ -2,9 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
-    <title>Jenny's Matcha — Luxury Matcha Bar for Weddings & Events</title>
-    <meta name="description" content="Jenny's Matcha brings a bespoke ceremonial matcha bar experience to your wedding, corporate event, or private celebration. Elegance in every cup." />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="/leaf.svg" />
+    <title>Jenny's Matcha — Mobile Matcha Bar for Los Angeles Weddings &amp; Events</title>
+    <meta name="description" content="Plan a hand-whisked matcha bar for a wedding, company event, or private party in Los Angeles. Explore the menu and request a custom quote." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -12,9 +13,22 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script
-      defer
-      src="%VITE_ANALYTICS_ENDPOINT%/umami"
-      data-website-id="%VITE_ANALYTICS_WEBSITE_ID%"></script>
+    <!-- Netlify detects this static counterpart of the React form at deploy time. -->
+    <form hidden name="event-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input name="bot-field" />
+      <input name="name" />
+      <input type="email" name="email" />
+      <input name="phone" />
+      <input name="event" />
+      <input name="date" />
+      <input name="time" />
+      <input name="duration" />
+      <input name="guests" />
+      <input name="venue" />
+      <input name="package" />
+      <input name="extras" />
+      <input name="followup" />
+      <textarea name="message"></textarea>
+    </form>
   </body>
 </html>
