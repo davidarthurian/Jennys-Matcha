@@ -1,3 +1,5 @@
+import { Builder, approved, showRates } from "./Builder";
+import { calculate, initialQuote, money, quoteVersion } from "@shared/pricing";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Instagram, Leaf, Mail, MapPin, Phone } from "lucide-react";
 
@@ -5,14 +7,14 @@ import { Instagram, Leaf, Mail, MapPin, Phone } from "lucide-react";
 const publicEmail = import.meta.env.VITE_CONTACT_EMAIL?.trim() ?? "";
 const inbox = /^[\w.+-]+@[\w.-]+\.[a-z]{2,}$/i.test(publicEmail)
   ? publicEmail
-  : "janggjenny@gmail.com";
+  : "jenny@jennysmatcha.com";
 // Calendly share links can include tracking parameters. Keep just the public event path.
 const calendar = (import.meta.env.VITE_CALENDLY_URL ?? "")
   .trim()
   .split(/[?#]/)[0];
 const callLink = /^https:\/\/calendly\.com\/[\w-]+\/[\w-]+\/?$/.test(calendar)
   ? calendar
-  : null;
+  : "https://calendly.com/janggjenny/30min";
 export const packages = [
   "Wedding Matcha Bar",
   "Corporate Events",
@@ -70,6 +72,10 @@ const fields = {
   venue: "City or venue",
   package: "Service package",
   extras: "Add-ons",
+  total: "Estimated total",
+  deposit: "Nonrefundable deposit",
+  balance: "After service",
+  reference: "Quote reference",
   followup: "Follow-up",
   message: "Other details",
 };
@@ -83,6 +89,8 @@ function todayInLA() {
 type Props = { service: string; choose: (name: string) => void };
 
 export function Contact({ service, choose }: Props) {
+  const [selection, setSelection] = useState(initialQuote);
+  const estimate = calculate(selection);
   const [review, setReview] = useState<URLSearchParams | null>(null);
   const [status, setStatus] = useState<
     "editing" | "sending" | "error" | "sent"
@@ -121,8 +129,29 @@ export function Contact({ service, choose }: Props) {
     const data = new FormData(e.currentTarget);
     const body = new URLSearchParams();
     data.forEach((value, key) => body.set(key, String(value).trim()));
-    body.set("extras", data.getAll("extras").join(", ") || "None selected");
-    if (!body.get("package")) body.set("package", "Help me choose");
+    body.set(
+      "extras",
+      estimate.options.map(u => u.name).join(", ") || "None selected"
+    );
+    body.set("package", selection.tier);
+    body.set("guests", String(selection.guests));
+    body.set(
+      "duration",
+      selection.hours + (selection.hours === 1 ? " hour" : " hours")
+    );
+    body.set(
+      "reference",
+      "JM-" + crypto.randomUUID().slice(0, 12).toUpperCase()
+    );
+    if (showRates) {
+      body.set("total", money(estimate.total));
+      body.set("deposit", money(estimate.deposit));
+      body.set("balance", money(estimate.balance));
+      body.set("pricing", approved ? quoteVersion : "SAMPLE ONLY");
+      if (!approved)
+        for (const k of ["total", "deposit", "balance"])
+          body.set(k, "Sample only · " + body.get(k));
+    }
     setReview(body);
   }
 
@@ -138,7 +167,6 @@ export function Contact({ service, choose }: Props) {
       });
       if (!result.ok) throw new Error("Request failed");
       setStatus("sent");
-      setReview(null);
     } catch {
       setStatus("error");
     }
@@ -146,13 +174,24 @@ export function Contact({ service, choose }: Props) {
 
   return (
     <section id="contact" className="py-20 md:py-28 bg-[var(--ivory)]">
-      <div className="container grid lg:grid-cols-[2fr_3fr] gap-12 lg:gap-20">
+      {!review && (
+        <div className="container text-[var(--matcha)]">
+          <h2 className="font-display italic text-5xl md:text-6xl mb-10">
+            Build your quote
+          </h2>
+          <Builder value={selection} change={setSelection} />
+        </div>
+      )}
+      <div
+        id="details"
+        className="scroll-mt-28 container grid lg:grid-cols-[2fr_3fr] gap-12 lg:gap-20"
+      >
         <div>
           <p className="text-xs tracking-[0.28em] uppercase mb-4 text-[var(--gold-dark)]">
             Get in touch
           </p>
           <h2 className="text-5xl md:text-6xl font-light italic text-[var(--matcha)]">
-            Request a quote
+            Event details
           </h2>
           <div className="rule-gold my-7 w-24" />
           <p className="max-w-md leading-relaxed mb-8">
@@ -208,7 +247,16 @@ export function Contact({ service, choose }: Props) {
               </label>
               <label>
                 Event type *
-                <select name="event" defaultValue="" required>
+                <select
+                  name="event"
+                  key={service}
+                  defaultValue={
+                    ["Wedding", "Corporate event", "Other"][
+                      packages.indexOf(service)
+                    ] || ""
+                  }
+                  required
+                >
                   <option value="" disabled>
                     Choose an event
                   </option>
@@ -232,31 +280,6 @@ export function Contact({ service, choose }: Props) {
                 <input name="time" type="time" />
               </label>
               <label>
-                Service length
-                <select name="duration">
-                  {[
-                    "Not sure yet",
-                    "1 hour",
-                    "2 hours",
-                    "3 hours",
-                    "4+ hours",
-                  ].map(t => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Estimated guests *
-                <input
-                  name="guests"
-                  type="number"
-                  min={1}
-                  step={1}
-                  required
-                  placeholder="e.g. 80"
-                />
-              </label>
-              <label>
                 City or venue *
                 <input
                   name="venue"
@@ -266,31 +289,11 @@ export function Contact({ service, choose }: Props) {
                   placeholder="City is enough"
                 />
               </label>
-              <label>
-                Service package
-                <select
-                  name="package"
-                  value={service}
-                  onChange={e => choose(e.target.value)}
-                >
-                  <option value="">Help me choose</option>
-                  {packages.map(t => (
-                    <option key={t}>{t}</option>
-                  ))}
-                </select>
-              </label>
             </div>
-            <fieldset className="my-7">
-              <legend className="mb-3">Add-ons of interest</legend>
-              <div className="flex flex-wrap gap-2">
-                {addOns.map(extra => (
-                  <label key={extra} className="extra">
-                    <input type="checkbox" name="extras" value={extra} />
-                    {extra}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <p className="text-sm my-6">
+              Your selection · {selection.tier} · {selection.guests} guests ·{" "}
+              {selection.hours} hr
+            </p>
             <label>
               Other details
               <textarea
@@ -326,8 +329,11 @@ export function Contact({ service, choose }: Props) {
                   <Leaf className="mb-5 text-[var(--gold-dark)]" />
                   <h3 className="text-4xl italic mb-5">Request sent</h3>
                   <p>
-                    Jenny will follow up by email to confirm availability and
-                    pricing. Your date is still pending.
+                    Reference {review?.get("reference")}. Your service date is
+                    pending. You can book a 30-minute call to discuss the venue
+                    and timing. Jenny will confirm the details before emailing a
+                    Stripe deposit invoice. The remaining balance is invoiced
+                    after service.
                   </p>
                   {callLink && (
                     <a
@@ -336,7 +342,7 @@ export function Contact({ service, choose }: Props) {
                       rel="noopener noreferrer"
                       className="quote-action mt-6"
                     >
-                      Schedule an optional call
+                      Book a 30-minute call with Jenny
                     </a>
                   )}
                 </div>

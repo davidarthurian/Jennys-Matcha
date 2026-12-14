@@ -40,7 +40,7 @@ function Nav() {
   }, []);
 
   const links = [
-    { label: "About", href: "#about" },
+    { label: "About", href: "/about" },
     { label: "Services", href: "#services" },
     { label: "Menu", href: "#menu" },
     { label: "Gallery", href: "#gallery" },
@@ -95,7 +95,7 @@ function Nav() {
               fontWeight: 400,
             }}
           >
-            Request a quote
+            Build your quote
           </a>
         </div>
 
@@ -138,7 +138,7 @@ function Nav() {
               fontFamily: "var(--font-body)",
             }}
           >
-            Request a quote
+            Build your quote
           </a>
         </div>
       )}
@@ -197,7 +197,7 @@ function Hero() {
                 fontWeight: 500,
               }}
             >
-              Request a quote
+              Build your quote
             </a>
             <a
               href="#services"
@@ -302,7 +302,7 @@ function About() {
             >
               Planning a garden wedding or a team lunch? Tell Jenny about your space, the time you have, and the drinks your guests love. She’ll put together a menu and a quote for your event.
             </p>
-            <a href="#menu" className="underline underline-offset-8 text-sm">Explore the drinks →</a>
+            <a href="/about" className="underline underline-offset-8 text-sm">Meet Jenny →</a>
           </div>
         </div>
       </div>
@@ -417,7 +417,7 @@ function Services({ choose }: { choose: (name: string) => void }) {
                   fontFamily: "var(--font-body)",
                 }}
               >
-                Request a quote →
+                Build your quote →
               </a>
             </div>
           ))}
@@ -452,7 +452,7 @@ function EventsBanner() {
             How booking works
           </h2>
           <p className="text-base leading-relaxed text-white max-w-xl mx-auto">
-            Send your event details online. Jenny will check the date and email a custom quote. Once you agree on the details and price, she’ll email you a Stripe invoice for payment.
+            Build your quote and share your preferred date and venue. You can schedule a call with Jenny on Calendly. Once you agree on the details, Jenny will send a Stripe invoice for a nonrefundable deposit that counts toward your total. The balance is invoiced after service.
           </p>
         </div>
       </div>
@@ -508,7 +508,7 @@ function DrinkMenu() {
               className="text-base leading-relaxed mb-10"
               style={{ color: "var(--charcoal)", fontFamily: "var(--font-body)", fontWeight: 300 }}
             >
-              Start with a bowl of whisked matcha or a latte served hot or over ice. Choose your favorite additions on the quote form. Jenny will confirm the options available for your date.
+              Start with a bowl of whisked matcha or a latte served hot or over ice. Mention any flavor requests in your event notes. Jenny will confirm the options available for your date.
             </p>
             <div>
               <p
@@ -679,7 +679,7 @@ function Footer() {
               {["About", "Services", "Menu", "Gallery", "Contact"].map((l) => (
                 <a
                   key={l}
-                  href={`#${l.toLowerCase()}`}
+                  href={l==="About"?"/about":`#${l.toLowerCase()}`}
                   className="block text-sm transition-opacity duration-300 hover:opacity-60"
                   style={{ color: "oklch(0.85 0.005 85 / 0.8)", fontFamily: "var(--font-body)", fontWeight: 300 }}
                 >
@@ -728,6 +728,10 @@ function Footer() {
 // ─── Main Export ──────────────────────────────────────────────────────────────
 export default function Home() {
   useScrollReveal();
+  useEffect(() => {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section) section.scrollIntoView({ behavior: "instant" });
+  }, []);
   const [service, setService] = useState("");
 
   return (

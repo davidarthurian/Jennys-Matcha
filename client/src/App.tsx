@@ -1,3 +1,4 @@
+import About from "./pages/About";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -10,6 +11,7 @@ import Home from "./pages/Home";
 function Router() {
   return (
     <Switch>
+      <Route path="/about" component={About} />
       <Route path={"/"} component={Home} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
